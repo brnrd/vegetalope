@@ -39,7 +39,7 @@ There is no backend and no server-side runtime. All pages are generated at build
 
 ### Requirements
 
-- Node.js 22.12.0 or later
+- Node.js 22.23.4 or later. Use the version in `.node-version` to match Cloudflare Pages.
 - npm (or a compatible package manager)
 
 ### Install
@@ -47,7 +47,7 @@ There is no backend and no server-side runtime. All pages are generated at build
 ```bash
 git clone https://github.com/brnrd/vegetalope.git
 cd vegetalope
-npm install
+npm ci
 ```
 
 ### Local development
@@ -65,6 +65,7 @@ npm run build
 ```
 
 The production output is generated in the `dist/` directory.
+Run `npm run build -- --timings` to profile build phases, Markdown processing, and page rendering.
 
 ### Preview the production build
 
