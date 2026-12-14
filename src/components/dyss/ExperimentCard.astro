@@ -1,5 +1,4 @@
 ---
-import { viewTransitionNameFromPath } from '../../utils/viewTransitionName'
 const { title, href, description, type, label } = Astro.props
 ---
 
@@ -101,13 +100,9 @@ const { title, href, description, type, label } = Astro.props
 			}
 		</div>
 		<div class="experiment-card-copy">
-			<span>{label} <i>↗</i></span><h3
-				class="transition-title-link"
-				style={`--view-transition-name:${viewTransitionNameFromPath(href)};`}
-				transition:name={viewTransitionNameFromPath(href)}
-			>
-				{title}
-			</h3><p>{description}</p>
+			<span>{label} <i>↗</i></span>
+			<h3>{title}</h3>
+			<p>{description}</p>
 		</div>
 	</a>
 </li>

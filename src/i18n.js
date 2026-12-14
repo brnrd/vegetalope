@@ -12,11 +12,20 @@ export const ui = {
 		homeTitle: 'Bernard Debecker — Engineering leadership & small tools',
 		homeDescription:
 			'Practical thoughts on engineering leadership, AI at work and career growth by Bernard Debecker, plus small open-source tools.',
-		homeHeadline: 'Thinking out loud. Making small things.',
+		homeHeadline: 'Thinking out loud.',
+		homeHeadlineSecond: 'Making small things.',
 		intro: 'I write about engineering, leading teams, and working life. I build tools for fun.',
-		write: 'Write',
 		writing: 'Writing',
 		projects: 'Projects',
+		projectsDescription: 'Tools I build for work and for fun.',
+		projectKieli:
+			'Manage product copy and translations in one self-hosted workspace. Spot missing translations and sync changes with your app.',
+		projectDyss:
+			'Create and update stylesheets from JavaScript. Explore the CSS library through live examples, from a theme editor to a spring simulation.',
+		projectMoments:
+			'Track meaningful dates and see how much time has passed. Your dates stay on your device, with no account required.',
+		projectAddons:
+			'PromptTube copies context from YouTube videos. Amazon Search Focus keeps the search box ready for typing.',
 		writeTitle: 'Writing on engineering leadership, AI & careers',
 		writeDescription:
 			'Essays by Bernard Debecker on leading engineering teams, using AI at work and developing your career.',
@@ -27,7 +36,7 @@ export const ui = {
 		authorMore: 'More about me',
 		followWriting: 'RSS',
 		allArticles: 'All articles',
-		build: 'Build',
+		latestWriting: 'Latest writing',
 		buildKieli: 'A self-hosted workspace for product copy and translations.',
 		buildDyss: 'Documentation and experiments with the dyss CSS library.',
 		buildMoments: 'A tiny app to track meaningful dates. Local-first, no account.',
@@ -38,9 +47,7 @@ export const ui = {
 		colourTheme: 'Colour theme',
 		useTheme: theme => `Use ${theme} theme`,
 		themes: { auto: 'auto', light: 'light', dark: 'dark' },
-		hello: 'Hello',
-		myNameIs: 'my name is',
-		aboutBernard: 'About Bernard Debecker',
+		rssFeed: 'RSS feed',
 		feedTitle: 'vegetalope Write Feed',
 	},
 	fr: {
@@ -52,12 +59,21 @@ export const ui = {
 		homeTitle: 'Bernard Debecker — Management technique et petits outils',
 		homeDescription:
 			'Réflexions de Bernard Debecker sur le management d’équipes techniques, l’IA au travail et les parcours professionnels, avec de petits outils open source.',
-		homeHeadline: 'Penser à voix haute. Créer de petites choses.',
+		homeHeadline: 'Penser à voix haute.',
+		homeHeadlineSecond: 'Créer de petites choses.',
 		intro:
 			'J’écris sur l’ingénierie, la gestion d’équipe et la vie au travail. Je crée des outils pour le plaisir.',
-		write: 'Écrire',
 		writing: 'Articles',
 		projects: 'Projets',
+		projectsDescription: 'Des outils que je crée pour le travail et pour le plaisir.',
+		projectKieli:
+			'Gérez les textes et les traductions de votre produit dans un espace auto-hébergé. Repérez les traductions manquantes et synchronisez les modifications avec votre application.',
+		projectDyss:
+			'Créez et modifiez des feuilles de style en JavaScript. Découvrez la bibliothèque CSS à travers des exemples interactifs, de l’éditeur de thèmes à la simulation de ressorts.',
+		projectMoments:
+			'Gardez vos dates importantes en mémoire et mesurez le temps écoulé. Les dates restent sur votre appareil, sans compte à créer.',
+		projectAddons:
+			'PromptTube copie le contexte des vidéos YouTube. Amazon Search Focus garde le champ de recherche actif pour faciliter la saisie au clavier.',
 		writeTitle: 'Articles sur le management technique, l’IA et les carrières',
 		writeDescription:
 			'Les articles de Bernard Debecker sur le management d’équipes techniques, l’IA au travail et le développement professionnel.',
@@ -68,7 +84,7 @@ export const ui = {
 		authorMore: 'En savoir plus sur moi',
 		followWriting: 'RSS',
 		allArticles: 'Tous les articles',
-		build: 'Faire',
+		latestWriting: 'Derniers articles',
 		buildKieli: 'Un espace de travail auto-hébergé pour les textes produit et les traductions.',
 		buildDyss: 'Documentation et expérimentations autour de la bibliothèque CSS dyss.',
 		buildMoments: 'Une petite application pour suivre les dates importantes. Locale, sans compte.',
@@ -79,9 +95,7 @@ export const ui = {
 		colourTheme: 'Thème de couleur',
 		useTheme: theme => `Utiliser le thème ${theme}`,
 		themes: { auto: 'auto', light: 'clair', dark: 'sombre' },
-		hello: 'Bonjour',
-		myNameIs: 'je m’appelle',
-		aboutBernard: 'À propos de Bernard Debecker',
+		rssFeed: 'Flux RSS',
 		feedTitle: 'Flux des écrits de vegetalope',
 	},
 }

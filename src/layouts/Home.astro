@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content'
+import BaseHead from '../components/BaseHead.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import ArticleList from '../components/ArticleList.astro'
+import ProjectList from '../components/ProjectList.astro'
+import { SITE_IMAGE } from '../consts'
+import { getArticleParts, getLocalePath, ui } from '../i18n'
+
+const { locale } = Astro.props
+const strings = ui[locale]
+const latestWriteArticles = (await getCollection('write'))
+	.filter(entry => getArticleParts(entry.id).locale === locale)
+	.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+	.slice(0, 3)
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<BaseHead
+			title={strings.homeTitle}
+			description={strings.homeDescription}
+			image={SITE_IMAGE}
+			{locale}
+			alternateUrls={{ en: '/', fr: '/fr/' }}
+		/>
+	</head>
+	<body>
+		<Header {locale} enHref="/" frHref="/fr/" />
+		<main id="main-content" tabindex="-1" class="content site-index home-index">
+			<header class="home-intro">
+				<div>
+					<p class="meta">{strings.homeEyebrow}</p>
+					<h1>
+						{strings.homeHeadline} <em>{strings.homeHeadlineSecond}</em>
+					</h1>
+				</div>
+				<p>{strings.intro}</p>
+			</header>
+
+			<div class="nav-sections">
+				<section aria-labelledby="nav-write">
+					<div class="section-heading">
+						<h2 id="nav-write">{strings.latestWriting}</h2>
+						<a href={getLocalePath(locale, '/write/')}>{strings.allArticles} →</a>
+					</div>
+					<ArticleList articles={latestWriteArticles} {locale} />
+				</section>
+
+				<section class="projects" aria-labelledby="nav-build">
+					<h2 id="nav-build">{strings.projects}</h2>
+					<ProjectList {locale} />
+				</section>
+			</div>
+		</main>
+		<Footer {locale} />
+	</body>
+</html>

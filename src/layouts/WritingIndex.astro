@@ -3,15 +3,14 @@ import { getCollection } from 'astro:content'
 import BaseHead from '../components/BaseHead.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import ArticleTags from '../components/ArticleTags.astro'
+import ArticleList from '../components/ArticleList.astro'
 import { articleTags, getArticleTagUrl } from '../data/articleTags'
 import { getArticleParts, getLocalePath, ui } from '../i18n'
-import { pageContentTransition, viewTransitionNameFromPath } from '../utils/viewTransitionName'
 
 const { locale, tag } = Astro.props
 const strings = ui[locale]
 const topic = tag ? articleTags[tag][locale] : undefined
-const title = topic?.label ?? strings.write
+const title = topic?.label ?? strings.writing
 const description = topic?.description ?? strings.writeDescription
 const alternateUrls = Object.fromEntries(
 	['en', 'fr'].map(language => [
@@ -42,13 +41,7 @@ const topics = Object.entries(articleTags).map(([id, translations]) => ({
 	</head>
 	<body>
 		<Header {locale} enHref={alternateUrls.en} frHref={alternateUrls.fr} />
-		<main
-			id="main-content"
-			tabindex="-1"
-			class="content stack site-index writing-index"
-			transition:name="page-content"
-			transition:animate={pageContentTransition}
-		>
+		<main id="main-content" tabindex="-1" class="content stack site-index writing-index">
 			<header class="stack">
 				<h1>{title}</h1>
 				<p>{description}</p>
@@ -56,47 +49,25 @@ const topics = Object.entries(articleTags).map(([id, translations]) => ({
 			<nav aria-label={strings.browseTopics} class="topic-navigation">
 				<ul>
 					<li>
-						<a href={getLocalePath(locale, '/write/')} aria-current={!tag ? 'page' : undefined}
-							>{strings.allArticles} <span>({entries.length})</span></a
-						>
+						<a href={getLocalePath(locale, '/write/')} aria-current={!tag ? 'page' : undefined}>
+							{strings.allArticles} <span>({entries.length})</span>
+						</a>
 					</li>
-					{
-						topics
-							.filter(topic => topic.count > 0)
-							.map(topic => (
-								<li>
-									<a
-										href={getArticleTagUrl(topic.id, locale)}
-										aria-current={tag === topic.id ? 'page' : undefined}
-									>
-										{topic.label} <span>({topic.count})</span>
-									</a>
-								</li>
-							))
-					}
-				</ul>
-			</nav>
-			<ul class="card-list">
-				{
-					articles.map(article => {
-						const url = getLocalePath(locale, `/write/${getArticleParts(article.id).slug}/`)
-						return (
+					{topics
+						.filter(topic => topic.count > 0)
+						.map(topic => (
 							<li>
 								<a
-									href={url}
-									class="transition-title-link"
-									style={`--view-transition-name: ${viewTransitionNameFromPath(url)};`}
-									transition:name={viewTransitionNameFromPath(url)}
+									href={getArticleTagUrl(topic.id, locale)}
+									aria-current={tag === topic.id ? 'page' : undefined}
 								>
-									{article.data.title}
+									{topic.label} <span>({topic.count})</span>
 								</a>
-								<p>{article.data.description}</p>
-								<ArticleTags tags={article.data.tags} {locale} />
 							</li>
-						)
-					})
-				}
-			</ul>
+						))}
+				</ul>
+			</nav>
+			<ArticleList {articles} {locale} showTags />
 		</main>
 		<Footer {locale} />
 	</body>
@@ -132,5 +103,20 @@ const topics = Object.entries(articleTags).map(([id, translations]) => ({
 	}
 	.topic-navigation span {
 		font-variant-numeric: tabular-nums;
+	}
+	@media (max-width: 720px) {
+		.topic-navigation ul {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.5rem;
+		}
+		.topic-navigation a {
+			align-content: center;
+			height: 100%;
+			padding: 0.5rem 0.25rem;
+			text-align: center;
+			font-size: 0.8125rem;
+			text-wrap: balance;
+		}
 	}
 </style>

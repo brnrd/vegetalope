@@ -3,15 +3,10 @@ import BaseHead from '../../../components/BaseHead.astro'
 import Header from '../../../components/Header.astro'
 import Footer from '../../../components/Footer.astro'
 import ExperimentCard from '../../../components/dyss/ExperimentCard.astro'
-import {
-	pageContentTransition,
-	viewTransitionNameFromPath,
-} from '../../../utils/viewTransitionName'
 
 const pageTitle = 'dyss'
 const pageDescription =
 	'A tiny utility to dynamically create and update CSS stylesheets from JavaScript.'
-const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname)
 
 const groups = [
 	{
@@ -101,18 +96,10 @@ const groups = [
 			id="main-content"
 			tabindex="-1"
 			class="content content--wide stack"
-			transition:name="page-content"
-			transition:animate={pageContentTransition}
 		>
 			<article class="stack dyss-gallery">
 				<header class="stack">
-					<h1
-						class="transition-title"
-						style={`--view-transition-name: ${titleTransitionName};`}
-						transition:name={titleTransitionName}
-					>
-						{pageTitle}
-					</h1>
+					<h1>{pageTitle}</h1>
 					<p>{pageDescription}</p>
 					<nav class="dyss-project-links" aria-label="dyss project links">
 						<a href="https://www.npmjs.com/package/dyss">npm ↗</a>

@@ -1,0 +1,37 @@
+---
+import { ui } from '../i18n'
+
+const { locale, expanded = false } = Astro.props
+const strings = ui[locale]
+const projects = [
+	{
+		href: '/build/kieli/',
+		title: 'Kieli',
+		description: expanded ? strings.projectKieli : strings.buildKieli,
+	},
+	{
+		href: '/build/dyss/',
+		title: 'dyss',
+		description: expanded ? strings.projectDyss : strings.buildDyss,
+	},
+	{
+		href: 'https://moments.vegetalope.com/',
+		title: 'Moment Tracker',
+		description: expanded ? strings.projectMoments : strings.buildMoments,
+	},
+	{
+		href: '/build/addons/',
+		title: strings.firefoxAddons,
+		description: expanded ? strings.projectAddons : strings.buildAddons,
+	},
+]
+---
+
+<ul class="card-list project-list">
+	{projects.map(project => (
+		<li>
+			<a href={project.href}>{project.title}</a>
+			<p>{project.description}</p>
+		</li>
+	))}
+</ul>

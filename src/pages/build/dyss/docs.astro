@@ -3,15 +3,10 @@ import { Code } from 'astro:components'
 import BaseHead from '../../../components/BaseHead.astro'
 import Header from '../../../components/Header.astro'
 import Footer from '../../../components/Footer.astro'
-import {
-	pageContentTransition,
-	viewTransitionNameFromPath,
-} from '../../../utils/viewTransitionName'
 
 const pageTitle = 'dyss docs'
 const pageDescription =
 	'Create CSS rules from JavaScript, update them at runtime, and share them across elements.'
-const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname)
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
 const escapeInlineHtml = (value: string) =>
@@ -391,19 +386,11 @@ const navigation = [
 			id="main-content"
 			tabindex="-1"
 			class="content content--wide docs-main"
-			transition:name="page-content"
-			transition:animate={pageContentTransition}
 		>
 			<article class="dyss-docs">
 				<header class="docs-header">
 					<p class="meta"><a href="/build/dyss">dyss</a> / Documentation</p>
-					<h1
-						class="transition-title"
-						style={`--view-transition-name: ${titleTransitionName};`}
-						transition:name={titleTransitionName}
-					>
-						{pageTitle}
-					</h1>
+					<h1>{pageTitle}</h1>
 					<p class="lede">{pageDescription}</p>
 					<div class="docs-links">
 						<a href="#docs-start">Quick start <span aria-hidden="true">↓</span></a>

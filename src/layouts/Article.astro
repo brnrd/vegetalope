@@ -8,7 +8,6 @@ import ArticleAuthor from '../components/ArticleAuthor.astro'
 import ArticleTags from '../components/ArticleTags.astro'
 import { SITE_AUTHOR, SITE_IMAGE } from '../consts'
 import { getLocaleFromPath } from '../i18n'
-import { pageContentTransition, viewTransitionNameFromPath } from '../utils/viewTransitionName'
 
 const {
 	frontmatter,
@@ -19,7 +18,6 @@ const {
 } = Astro.props
 const { title, description, pubDate, updatedDate, heroImage, heroImageAlt, minutesRead } =
 	frontmatter
-const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname)
 const toIsoDate = (date) =>
 	date ? new Date(date).toISOString() : undefined
 const publishedTime = toIsoDate(pubDate)
@@ -90,11 +88,7 @@ const jsonLd = isNotFound
 	<body>
 		<Header {locale} {enHref} {frHref} />
 
-		<main id="main-content" tabindex="-1"
-			class="content stack"
-			transition:name="page-content"
-			transition:animate={pageContentTransition}
-		>
+		<main id="main-content" tabindex="-1" class="content stack">
 			<article class:list={["stack", { "reading-article": isWriting }]}>
 				{
 					heroImage && (
@@ -105,13 +99,7 @@ const jsonLd = isNotFound
 				}
 
 				<header class="stack">
-					<h1
-						class="transition-title"
-						style={`--view-transition-name: ${titleTransitionName};`}
-						transition:name={titleTransitionName}
-					>
-						{title}
-					</h1>
+					<h1>{title}</h1>
 
 					{
 						(pubDate || updatedDate || articleMinutesRead) && (

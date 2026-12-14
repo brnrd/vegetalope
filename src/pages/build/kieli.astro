@@ -4,11 +4,9 @@ import BaseHead from '../../components/BaseHead.astro'
 import Header from '../../components/Header.astro'
 import Footer from '../../components/Footer.astro'
 import editorImage from '../../assets/kieli-editor.webp'
-import { pageContentTransition, viewTransitionNameFromPath } from '../../utils/viewTransitionName'
 
 const pageTitle = 'Kieli'
 const pageDescription = 'An open-source, self-hosted workspace for product copy and translations.'
-const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname)
 const repositoryUrl = 'https://github.com/brnrd/Kieli'
 ---
 
@@ -23,19 +21,11 @@ const repositoryUrl = 'https://github.com/brnrd/Kieli'
 			id="main-content"
 			tabindex="-1"
 			class="content stack kieli-page"
-			transition:name="page-content"
-			transition:animate={pageContentTransition}
 		>
 			<article class="stack">
 				<header class="stack">
 					<p class="meta">Build</p>
-					<h1
-						class="transition-title"
-						style={`--view-transition-name: ${titleTransitionName};`}
-						transition:name={titleTransitionName}
-					>
-						{pageTitle}
-					</h1>
+					<h1>{pageTitle}</h1>
 					<p>{pageDescription}</p>
 					<nav class="project-links" aria-label="Kieli links">
 						<a href={repositoryUrl}>View on GitHub</a>

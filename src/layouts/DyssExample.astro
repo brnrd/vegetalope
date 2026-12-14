@@ -3,10 +3,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/dyss-experiments.css';
-import { pageContentTransition, viewTransitionNameFromPath } from '../utils/viewTransitionName';
 
 const { title, description, backHref = '/build/dyss', backLabel = 'Back to dyss examples', wide = false } = Astro.props;
-const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -16,14 +14,10 @@ const titleTransitionName = viewTransitionNameFromPath(Astro.url.pathname);
 	</head>
 	<body>
 		<Header />
-	<main id="main-content" tabindex="-1" class:list={['content', 'stack', { 'content--wide': wide }]} transition:name="page-content" transition:animate={pageContentTransition}>
+		<main id="main-content" tabindex="-1" class:list={['content', 'stack', { 'content--wide': wide }]}>
 			<article class:list={['stack', 'dyss-example', { 'dyss-example--wide': wide }]}>
 				<header class="stack">
-					<h1
-						class="transition-title"
-						style={`--view-transition-name: ${titleTransitionName};`}
-						transition:name={titleTransitionName}
-					>{title}</h1>
+					<h1>{title}</h1>
 					<p>{description}</p>
 				</header>
 

@@ -1,0 +1,21 @@
+---
+import ArticleTags from './ArticleTags.astro'
+import FormattedDate from './FormattedDate.astro'
+import { getArticleParts, getLocalePath } from '../i18n'
+
+const { articles, locale, showTags = false } = Astro.props
+---
+
+<ul class="card-list">
+	{articles.map(article => {
+		const url = getLocalePath(locale, `/write/${getArticleParts(article.id).slug}/`)
+		return (
+			<li>
+				<FormattedDate date={article.data.pubDate} {locale} />
+				<a href={url}>{article.data.title}</a>
+				<p>{article.data.description}</p>
+				{showTags && <ArticleTags tags={article.data.tags} {locale} />}
+			</li>
+		)
+	})}
+</ul>
